@@ -17,6 +17,45 @@ let board = [
     [0, 0, 0, 0]
 ];
 
+function saveGame() {
+    let gameState = {
+        board: board,
+        score: score
+    };
+
+    localStorage.setItem("gameState", JSON.stringify(gameState));
+}
+
+function loadGame() {
+    let savedGame = localStorage.getItem("gameState");
+
+    if (savedGame !== null) {
+        let gameState = JSON.parse(savedGame);
+
+        board = gameState.board;
+        score = gameState.score;
+
+        renderBoard();
+    } else {
+        board = [
+            [0, 0, 0, 0],
+            [0, 0, 0, 0],
+            [0, 0, 0, 0],
+            [0, 0, 0, 0]
+        ];
+
+        score = 0;
+
+        let initialTile = Math.floor(Math.random() * 3) + 1;
+
+        for (let i = 0; i < initialTile; i++) {
+            addRandomTile();
+        }
+        saveGame();
+    }
+    renderBoard();
+}
+
 function createBoard() {
 
     for (let row = 0; row < 4; row++) {
@@ -138,7 +177,8 @@ shiftLeftButton.addEventListener('click', () => {
         copyScore = previousScore;
         addRandomTile();
     }
-
+    
+    saveGame();
 })
 
 shiftRightButton.addEventListener('click', () => {
@@ -153,6 +193,8 @@ shiftRightButton.addEventListener('click', () => {
         copyScore = previousScore;
         addRandomTile();
     }
+    
+    saveGame();
 })
 
 shiftUpButton.addEventListener('click', () => {
@@ -177,6 +219,8 @@ shiftUpButton.addEventListener('click', () => {
         copyScore = previousScore;
         addRandomTile();
     }
+    
+    saveGame();
 })
 
 shiftDownButton.addEventListener('click', () => {
@@ -201,6 +245,8 @@ shiftDownButton.addEventListener('click', () => {
         copyScore = previousScore;
         addRandomTile();
     }
+    
+    saveGame();
 })
 
 undoButton.addEventListener('click', () => {
@@ -208,12 +254,7 @@ undoButton.addEventListener('click', () => {
     score = copyScore;
 
     renderBoard();
+    saveGame();
 })
 
-let initialTile = Math.floor(Math.random() * 2);
-
-for (let i = 0; i < initialTile + 1; i++) {
-    addRandomTile();
-}
-
-renderBoard();
+loadGame();
