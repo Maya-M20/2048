@@ -6,9 +6,6 @@ const shiftDownButton = document.querySelector("#shift-down");
 const scoreElement = document.querySelector("p");
 const undoButton = document.querySelector("#undo");
 
-let copyBoard;
-let copyScore;
-
 let score = 0;
 let board = [
     [0, 0, 0, 0],
@@ -16,6 +13,10 @@ let board = [
     [0, 0, 0, 0],
     [0, 0, 0, 0]
 ];
+let copyBoard;
+let copyScore;
+
+let leaderboard = [];
 
 function saveGame() {
     let gameState = {
@@ -24,10 +25,18 @@ function saveGame() {
     };
 
     localStorage.setItem("gameState", JSON.stringify(gameState));
+    localStorage.setItem("leaderboard", JSON.stringify(leaderboard));
 }
 
 function loadGame() {
     let savedGame = localStorage.getItem("gameState");
+    let savedLeaderboard = localStorage.getItem("leaderboard");
+
+    if (savedLeaderboard !== null) {
+        leaderboard = JSON.parse(savedLeaderboard);
+    } else {
+        leaderboard = [];
+    }
 
     if (savedGame !== null) {
         let gameState = JSON.parse(savedGame);
@@ -163,6 +172,20 @@ function shiftDown(col){
     return shiftRight(col);
 }
 
+function addToLeaderBoard(playerName, playerScore) {
+    let newRecord = {
+        name: playerName,
+        score: playerScore,
+        date: new Date().toLocaleDateString()
+    };
+
+    leaderboard.push(newRecord);
+    leaderboard.sort((a, b) => b.score - a.score);
+    leaderboard = leaderboard.slice(0, 10);
+
+    saveGame();
+}
+
 createBoard();
 
 shiftLeftButton.addEventListener('click', () => {
@@ -250,7 +273,11 @@ shiftDownButton.addEventListener('click', () => {
 })
 
 undoButton.addEventListener('click', () => {
-    board = copyBoard;
+    if (copyBoard === undefined || copyBoard === null) {
+        return;
+    }
+
+    board = copyBoard.map(row => [...row]);
     score = copyScore;
 
     renderBoard();
