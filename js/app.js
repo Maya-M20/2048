@@ -3,11 +3,12 @@ const shiftLeftButton = document.querySelector("#shift-left");
 const shiftRightButton = document.querySelector("#shift-right");
 const shiftUpButton = document.querySelector("#shift-up");
 const shiftDownButton = document.querySelector("#shift-down");
-const scoreElement = document.querySelector("#score-container");
+const scoreElement = document.querySelector("#score");
 const undoButton = document.querySelector("#undo");
 const endGameButton = document.querySelector('#end-game');
 const playerNameInput = document.querySelector("#player-name");
 const saveResultButton = document.querySelector("#save-result");
+const newGameButton = document.querySelector("#new-game");
 
 let score = 0;
 let board = [
@@ -103,7 +104,7 @@ function renderBoard() {
             index++;
         }
     }
-    scoreElement.textContent = `Score: ${score}`;
+    scoreElement.textContent = score;
 }
 
 function getEmptyCells() {
@@ -192,6 +193,32 @@ function addToLeaderBoard(playerName, playerScore) {
 function endGame() {
     document.querySelector("#game-over").style.display = "block";
 }
+
+function newGame() {
+    score = 0;
+
+    board = [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+    ];
+
+    copyBoard = null;
+    copyScore = null;
+
+    let initialTile = Math.floor(Math.random() * 3) + 1;
+
+    for (let i = 0; i < initialTile; i++) {
+        addRandomTile();
+    }
+    document.querySelector("#game-over").style.display = "none";
+    playerNameInput.value = "";
+
+    renderBoard();
+    saveGame();
+}
+
 
 createBoard();
 
@@ -304,5 +331,10 @@ saveResultButton.addEventListener('click', () => {
 endGameButton.addEventListener('click', () => {
     endGame();
 })
+
+newGameButton.addEventListener('click', () => {
+    newGame();
+})
+
 
 loadGame();
