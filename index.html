@@ -14,7 +14,7 @@
 
         <div class="game-info">
             <div class="score-container">
-                <span>Счет</span>
+                <span>Score</span>
                 <span id="score">0</span>
             </div>
 
@@ -25,15 +25,31 @@
                 <button id="shift-right"> &#8594</button>
                 <button id="shift-up"> &#8593</button>
                 <button id="shift-down"> &#8595</button>
+                <button id="end-game">End Game</button>
             </div>
-        <p id="score">Score: 0</p>
+        </div>
+
+        <div id="game-over">
+            <h2>Игра окончена</h2>
+
+            <label for="player-name">Введите ваше имя:</label>
+            <input type="text" id="player-name" placeholder="Ваше имя">
+
+            <button id="save-result">Сохранить результат</button>
         </div>
 
         <div id="game-board" class="game-board">
         </div>
 
-        <a href="#" id="leaderboard-link">
-        </a>
+    <br>
+    </br>
+
+        <div class="leaderboard">
+            <span id="lederboard">Leaderboard:</span>
+            <br>
+            </br>
+            <span id="leaderboard-info">name, score, date</span>
+        </div>
 
     </main>
 

@@ -3,8 +3,11 @@ const shiftLeftButton = document.querySelector("#shift-left");
 const shiftRightButton = document.querySelector("#shift-right");
 const shiftUpButton = document.querySelector("#shift-up");
 const shiftDownButton = document.querySelector("#shift-down");
-const scoreElement = document.querySelector("p");
+const scoreElement = document.querySelector("#score-container");
 const undoButton = document.querySelector("#undo");
+const endGameButton = document.querySelector('#end-game');
+const playerNameInput = document.querySelector("#player-name");
+const saveResultButton = document.querySelector("#save-result");
 
 let score = 0;
 let board = [
@@ -186,6 +189,10 @@ function addToLeaderBoard(playerName, playerScore) {
     saveGame();
 }
 
+function endGame() {
+    document.querySelector("#game-over").style.display = "block";
+}
+
 createBoard();
 
 shiftLeftButton.addEventListener('click', () => {
@@ -282,6 +289,20 @@ undoButton.addEventListener('click', () => {
 
     renderBoard();
     saveGame();
+
+    copyBoard = null;
+    copyScore = null;
+})
+
+saveResultButton.addEventListener('click', () => {
+    let playerName = playerNameInput.value.trim();
+    let playerScore = score;
+
+    addToLeaderBoard(playerName, playerScore);
+})
+
+endGameButton.addEventListener('click', () => {
+    endGame();
 })
 
 loadGame();

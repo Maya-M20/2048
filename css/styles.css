@@ -74,10 +74,14 @@ button:hover {
     aspect-ratio: 1 / 1;
 }
 
-#leaderboard-link {
+#leaderboard-info {
     display: inline-block;
     margin-top: 20px;
     color: #905787;
+}
+
+#game-over {
+    display: none;
 }
 
 .cell {
