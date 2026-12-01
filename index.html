@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>2048</title>
+</head>
+<body>
+    <main class="game-container">
+
+        <h1>2048</h1>
+
+        <div class="game-info">
+            <div class="score-container">
+                <span>Score</span>
+                <span id="score">0</span>
+            </div>
+
+            <div class="game-buttons">
+                <button id="new-game">New Game</button>
+                <button id="undo">Undo</button>
+                <button id="end-game">End Game</button>
+            </div>
+        </div>
+
+
+        <div id="game-over" class="modal-overlay">
+            <div class="modal">
+                <h2 id="game-over-message">Game over</h2>
+
+                <div id="save-record-form">
+                    <label for="player-name">Type your name:</label>
+                    <input
+                        type="text"
+                        id="player-name"
+                        placeholder="Your name"
+                        maxlength="20"
+                    >
+
+                    <button id="save-result">Save result</button>
+                </div>
+
+                <button id="new-game-modal" aria-label="Start over">
+                    Start over
+                </button>
+            </div>
+        </div>
+
+        <div id="game-board" class="game-board">
+        </div>
+
+        <br>
+
+        <div class="game-area">
+            <div class="movement-buttons">
+                <button id="shift-left"> &#8592</button>
+                <button id="shift-right"> &#8594</button>
+                <button id="shift-up"> &#8593</button>
+                <button id="shift-down"> &#8595</button>
+            </div>
+
+            <button id="show-leaderboard">Leaderboard</button>
+            <div id="leaderboard" class="modal-overlay">
+                <div class="modal">
+                    <h2 id="leaderboard-message">Leaderboard</h2>
+
+                    <ul id="leaderboard-list"></ul>
+
+                    <button id="close-leaderboard">Close</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
