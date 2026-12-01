@@ -76,6 +76,11 @@ button:hover {
     background-color: #905787;
 }
 
+#show-leaderboard {
+    font-size: 14px;
+    padding: 12px 18px;
+}
+
 .game-board {
     display: grid;
     grid-template-columns: repeat(4, max-content);
@@ -97,6 +102,87 @@ button:hover {
     justify-content: center; 
     align-items: center;  
     box-sizing: border-box;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cell.value-2 {
+    background-color:#e3bfd4;
+    color:#f6f2f4;
+}
+
+.cell.value-4 {
+    background-color: #d27caf;
+    color: #f6f2f4;
+}
+
+.cell.value-8 {
+    background-color: #e065ad;
+    color: #f6f2f4;
+}
+
+.cell.value-16 {
+    background-color: #9d4d7e;
+    color: #f6f2f4;
+}
+
+.cell.value-32 {
+    background-color: #9a306f;
+    color: #f6f2f4;
+}
+
+.cell.value-64 {
+    background-color: #791d54;
+    color: #f6f2f4;
+}
+
+.cell.value-128 {
+    background-color: #671245;
+    color: #f6f2f4;
+}
+
+.cell.value-256 {
+    background-color: #5a113e;
+    color: #f6f2f4;
+}
+
+.cell.value-512 {
+    background-color: #4b0a31;
+    color: #f6f2f4;
+}
+
+.cell.value-1024 {
+    background-color: #4c0630;
+    color: #f6f2f4;
+}
+
+.cell.value-2048 {
+    background-color: #390124;
+    color: #f6f2f4;
+}
+
+.cell.new {
+    animation: tile-appear 0.2s ease;
+}
+
+.cell.merged {
+    animation: tile-merge 0.2s ease;
+}
+
+@keyframes tile-appear {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes tile-merge {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
 }
 
 #leaderboard-info {

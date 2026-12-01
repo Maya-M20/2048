@@ -102,11 +102,14 @@ function renderBoard() {
 
             let value = board[row][col];
 
-            if (value === 0){
+            cells[index].className = "cell";
+
+            if (value === 0) {
                 cells[index].textContent = "";
-            }
+            } 
             else {
                 cells[index].textContent = value;
+                cells[index].classList.add(`value-${value}`);
             }
 
             index++;
@@ -125,6 +128,31 @@ function getEmptyCells() {
         }
     }
     return emptyCells;
+}
+
+function hasEmptyCells() {
+    return getEmptyCells().length > 0;
+}
+
+function hasPossibleMoves() {
+    if (hasEmptyCells()) {
+        return true;
+    }
+
+    for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 4; col++) {
+
+            if (col < 3 && board[row][col] === board[row][col + 1]) {
+                return true;
+            }
+
+            if (row < 3 && board[row][col] === board[row + 1][col]) {
+                return true;
+            }
+        }
+    }
+
+    return false;
 }
 
 function addRandomTile(){
@@ -206,6 +234,12 @@ function endGame() {
     saveRecordForm.style.display = "flex";
 }
 
+function checkGameOver() {
+    if (!hasPossibleMoves()) {
+        endGame();
+    }
+}
+
 function newGame() {
     score = 0;
 
@@ -238,7 +272,7 @@ function renderLeaderboard() {
 
         let listItem = document.createElement("li");
 
-        listItem.textContent =`${i + 1}. ${record.name} — ${record.score} points — ${record.date}`;
+        listItem.textContent =`${record.name} — ${record.score} points — ${record.date}`;
 
         leaderboardList.appendChild(listItem);
     }
@@ -258,6 +292,7 @@ shiftLeftButton.addEventListener('click', () => {
         copyBoard = previousBoard;
         copyScore = previousScore;
         addRandomTile();
+        checkGameOver();
     }
     
     saveGame();
@@ -274,6 +309,7 @@ shiftRightButton.addEventListener('click', () => {
         copyBoard = previousBoard;
         copyScore = previousScore;
         addRandomTile();
+        checkGameOver();
     }
     
     saveGame();
@@ -300,6 +336,7 @@ shiftUpButton.addEventListener('click', () => {
         copyBoard = previousBoard;
         copyScore = previousScore;
         addRandomTile();
+        checkGameOver();
     }
     
     saveGame();
@@ -326,6 +363,7 @@ shiftDownButton.addEventListener('click', () => {
         copyBoard = previousBoard;
         copyScore = previousScore;
         addRandomTile();
+        checkGameOver();
     }
     
     saveGame();
@@ -380,7 +418,7 @@ document.addEventListener("keydown", (event) => {
     if (event.key.startsWith("Arrow")) {
         event.preventDefault();
     }
-    
+
     if (event.key === "ArrowLeft") {
         shiftLeftButton.click();
     }
