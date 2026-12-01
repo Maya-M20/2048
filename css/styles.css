@@ -282,3 +282,74 @@ button:hover {
     grid-column: 3;
     grid-row: 2;
 }
+
+@media (max-width: 768px) {
+    .game-container {
+        width: 95%;
+        margin: 15px auto;
+    }
+
+    .cell {
+        width: 75px;
+        height: 75px;
+        font-size: 26px;
+    }
+
+    .movement-buttons {
+        grid-template-columns: repeat(3, 40px);
+        grid-template-rows: repeat(2, 40px);
+    }
+
+    .movement-buttons button {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        width: 100%;
+        padding: 10px;
+        margin: 10px auto;
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .game-info {
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .game-area {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .cell {
+        width: 62px;
+        height: 62px;
+        font-size: 22px;
+    }
+
+    .movement-buttons {
+        grid-template-columns: repeat(3, 48px);
+        grid-template-rows: repeat(2, 48px);
+        gap: 8px;
+    }
+
+    .movement-buttons button {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+    }
+
+    .modal {
+        padding: 20px;
+        width: 92%;
+    }
+}
