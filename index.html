@@ -21,34 +21,56 @@
             <div class="game-buttons">
                 <button id="new-game">New Game</button>
                 <button id="undo">Undo</button>
-                <button id="shift-left"> &#8592</button>
-                <button id="shift-right"> &#8594</button>
-                <button id="shift-up"> &#8593</button>
-                <button id="shift-down"> &#8595</button>
                 <button id="end-game">End Game</button>
             </div>
         </div>
 
-        <div id="game-over">
-            <h2>Игра окончена</h2>
 
-            <label for="player-name">Введите ваше имя:</label>
-            <input type="text" id="player-name" placeholder="Ваше имя">
+        <div id="game-over" class="modal-overlay">
+            <div class="modal">
+                <h2 id="game-over-message">Game over</h2>
 
-            <button id="save-result">Сохранить результат</button>
+                <div id="save-record-form">
+                    <label for="player-name">Type your name:</label>
+                    <input
+                        type="text"
+                        id="player-name"
+                        placeholder="Your name"
+                        maxlength="20"
+                    >
+
+                    <button id="save-result">Save result</button>
+                </div>
+
+                <button id="new-game-modal" aria-label="Start over">
+                    Start over
+                </button>
+            </div>
         </div>
 
         <div id="game-board" class="game-board">
         </div>
 
-    <br>
-    </br>
+        <br>
 
-        <div class="leaderboard">
-            <span id="lederboard">Leaderboard:</span>
-            <br>
-            </br>
-            <span id="leaderboard-info">name, score, date</span>
+        <div class="game-area">
+            <div class="movement-buttons">
+                <button id="shift-left"> &#8592</button>
+                <button id="shift-right"> &#8594</button>
+                <button id="shift-up"> &#8593</button>
+                <button id="shift-down"> &#8595</button>
+            </div>
+
+            <button id="show-leaderboard">Leaderboard</button>
+            <div id="leaderboard" class="modal-overlay">
+                <div class="modal">
+                    <h2 id="leaderboard-message">Leaderboard</h2>
+
+                    <ul id="leaderboard-list"></ul>
+
+                    <button id="close-leaderboard">Close</button>
+                </div>
+            </div>
         </div>
 
     </main>

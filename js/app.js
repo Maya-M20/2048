@@ -9,6 +9,14 @@ const endGameButton = document.querySelector('#end-game');
 const playerNameInput = document.querySelector("#player-name");
 const saveResultButton = document.querySelector("#save-result");
 const newGameButton = document.querySelector("#new-game");
+const leaderboardList = document.querySelector("#leaderboard-list");
+const gameOverModal = document.querySelector("#game-over");
+const gameOverMessage = document.querySelector("#game-over-message");
+const saveRecordForm = document.querySelector("#save-record-form");
+const newGameModalButton = document.querySelector("#new-game-modal");
+const leaderboardModal = document.querySelector("#leaderboard");
+const closeLeaderboardButton = document.querySelector("#close-leaderboard");
+const showLeaderBoardButton = document.querySelector("#show-leaderboard");
 
 let score = 0;
 let board = [
@@ -188,10 +196,14 @@ function addToLeaderBoard(playerName, playerScore) {
     leaderboard = leaderboard.slice(0, 10);
 
     saveGame();
+    renderLeaderboard();
 }
 
 function endGame() {
-    document.querySelector("#game-over").style.display = "block";
+    gameOverModal.style.display = "flex";
+
+    gameOverMessage.textContent = "Game over";
+    saveRecordForm.style.display = "flex";
 }
 
 function newGame() {
@@ -217,6 +229,19 @@ function newGame() {
 
     renderBoard();
     saveGame();
+}
+
+function renderLeaderboard() {
+    leaderboardList.innerHTML = "";
+    for (let i = 0; i < leaderboard.length; i++) {
+        let record = leaderboard[i];
+
+        let listItem = document.createElement("li");
+
+        listItem.textContent =`${i + 1}. ${record.name} — ${record.score} points — ${record.date}`;
+
+        leaderboardList.appendChild(listItem);
+    }
 }
 
 
@@ -321,12 +346,14 @@ undoButton.addEventListener('click', () => {
     copyScore = null;
 })
 
-saveResultButton.addEventListener('click', () => {
+saveResultButton.addEventListener("click", () => {
     let playerName = playerNameInput.value.trim();
-    let playerScore = score;
 
-    addToLeaderBoard(playerName, playerScore);
-})
+    addToLeaderBoard(playerName, score);
+
+    saveRecordForm.style.display = "none";
+    gameOverMessage.textContent = "Your record is saved";
+});
 
 endGameButton.addEventListener('click', () => {
     endGame();
@@ -336,5 +363,39 @@ newGameButton.addEventListener('click', () => {
     newGame();
 })
 
+newGameModalButton.addEventListener('click', () => {
+    newGame();
+});
+
+showLeaderBoardButton.addEventListener('click', () => {
+    leaderboardModal.style.display = "flex";
+    renderLeaderboard();
+})
+
+closeLeaderboardButton.addEventListener('click', () => {
+    leaderboardModal.style.display = "none";
+})
+
+document.addEventListener("keydown", (event) => {
+    if (event.key.startsWith("Arrow")) {
+        event.preventDefault();
+    }
+    
+    if (event.key === "ArrowLeft") {
+        shiftLeftButton.click();
+    }
+
+    if (event.key === "ArrowRight") {
+        shiftRightButton.click();
+    }
+
+    if (event.key === "ArrowUp") {
+        shiftUpButton.click();
+    }
+
+    if (event.key === "ArrowDown") {
+        shiftDownButton.click();
+    }
+});
 
 loadGame();
